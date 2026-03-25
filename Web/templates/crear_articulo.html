@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear artículo | SoporteTec IA</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body>
+    <div class="admin-wrapper">
+        <div class="topbar">
+            <h1>Crear artículo desde caso #{{ objCaso.id_caso_no_resuelto }}</h1>
+            <div class="topbar-links">
+                <a href="{{ url_for('caso_detalle', intCasoId=objCaso.id_caso_no_resuelto) }}">Volver al detalle</a>
+                <a href="/casos">Casos</a>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="card">
+            <p><strong>Pregunta original:</strong> {{ objCaso.pregunta_usuario }}</p>
+        </div>
+
+        <div class="card">
+            <form method="post">
+                <div class="grid-2">
+                    <div>
+                        <label for="id_categoria">Categoría</label>
+                        <select name="id_categoria" id="id_categoria" required>
+                            <option value="">-- Selecciona categoría --</option>
+                            {% for idCategoria, cat in objCategorias.items() %}
+                                <option value="{{ cat.id_categoria }}">{{ cat.categoria }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="id_subcategoria">Subcategoría</label>
+                        <select name="id_subcategoria" id="id_subcategoria">
+                            <option value="">-- Selecciona subcategoría --</option>
+                            {% for idCategoria, cat in objCategorias.items() %}
+                                {% for sub in cat.subcategorias %}
+                                    <option value="{{ sub.id_subcategoria }}" data-categoria="{{ cat.id_categoria }}">
+                                        {{ sub.subcategoria }}
+                                    </option>
+                                {% endfor %}
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <label for="titulo">Título</label>
+                <input type="text" name="titulo" id="titulo" required>
+
+                <label for="problema_resumen">Problema resumen</label>
+                <textarea name="problema_resumen" id="problema_resumen" rows="2" required></textarea>
+
+                <label for="descripcion_problema">Descripción del problema</label>
+                <textarea name="descripcion_problema" id="descripcion_problema" rows="3" required></textarea>
+
+                <label for="causa_probable">Causa probable</label>
+                <textarea name="causa_probable" id="causa_probable" rows="2" required></textarea>
+
+                <label for="solucion_resumen">Solución resumen</label>
+                <textarea name="solucion_resumen" id="solucion_resumen" rows="2" required></textarea>
+
+                <label for="palabras_clave">Palabras clave</label>
+                <input type="text" name="palabras_clave" id="palabras_clave" required>
+
+                <div class="grid-3">
+                    <div>
+                        <label for="nivel_dificultad">Nivel dificultad</label>
+                        <select name="nivel_dificultad" id="nivel_dificultad">
+                            <option value="baja">baja</option>
+                            <option value="media" selected>media</option>
+                            <option value="alta">alta</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="tiempo_estimado_min">Tiempo estimado (min)</label>
+                        <input type="number" name="tiempo_estimado_min" id="tiempo_estimado_min" value="20">
+                    </div>
+
+                    <div>
+                        <label for="prioridad">Prioridad</label>
+                        <input type="number" name="prioridad" id="prioridad" value="5">
+                    </div>
+                </div>
+
+                <div class="grid-3">
+                    <div>
+                        <label for="requiere_reinicio">¿Requiere reinicio?</label>
+                        <select name="requiere_reinicio" id="requiere_reinicio">
+                            <option value="no" selected>no</option>
+                            <option value="si">si</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="requiere_herramientas">¿Requiere herramientas?</label>
+                        <select name="requiere_herramientas" id="requiere_herramientas">
+                            <option value="no" selected>no</option>
+                            <option value="si">si</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="requiere_internet">¿Requiere internet?</label>
+                        <select name="requiere_internet" id="requiere_internet">
+                            <option value="no" selected>no</option>
+                            <option value="si">si</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label for="riesgo">Riesgo</label>
+                <select name="riesgo" id="riesgo">
+                    <option value="bajo" selected>bajo</option>
+                    <option value="medio">medio</option>
+                    <option value="alto">alto</option>
+                </select>
+
+                <label for="pasos">Pasos (uno por línea)</label>
+                <textarea name="pasos" id="pasos" rows="6" placeholder="Paso 1&#10;Paso 2&#10;Paso 3"></textarea>
+
+                <label for="preguntas_extra">Preguntas extra (una por línea)</label>
+                <textarea name="preguntas_extra" id="preguntas_extra" rows="6" placeholder="Pregunta 1&#10;Pregunta 2&#10;Pregunta 3"></textarea>
+
+                <button class="btn primary" type="submit">Crear artículo y aprender caso</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const objSelectCategoria = document.getElementById("id_categoria");
+        const objSelectSubcategoria = document.getElementById("id_subcategoria");
+        const arrSubOpciones = Array.from(objSelectSubcategoria.querySelectorAll("option[data-categoria]"));
+
+        function filtrarSubcategorias() {
+            const strCategoria = objSelectCategoria.value;
+
+            arrSubOpciones.forEach((objOption) => {
+                objOption.hidden = objOption.dataset.categoria !== strCategoria;
+            });
+
+            objSelectSubcategoria.value = "";
+        }
+
+        objSelectCategoria.addEventListener("change", filtrarSubcategorias);
+    </script>
+</body>
+</html>

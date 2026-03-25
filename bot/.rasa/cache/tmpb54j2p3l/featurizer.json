@@ -1,0 +1,62 @@
+{
+  "type": "MaxHistoryTrackerFeaturizer",
+  "state_featurizer": {
+    "action_texts": [],
+    "entity_tag_specs": [],
+    "feature_states": {
+      "intent": {
+        "affirm": 0,
+        "back": 1,
+        "bot_challenge": 2,
+        "consulta_capacidades": 3,
+        "continuar_contexto": 4,
+        "deny": 5,
+        "goodbye": 6,
+        "greet": 7,
+        "mantenimiento": 8,
+        "nlu_fallback": 9,
+        "out_of_scope": 10,
+        "problema_equipo": 11,
+        "restart": 12,
+        "session_start": 13
+      },
+      "action_name": {
+        "action_listen": 0,
+        "action_restart": 1,
+        "action_session_start": 2,
+        "action_default_fallback": 3,
+        "action_deactivate_loop": 4,
+        "action_revert_fallback_events": 5,
+        "action_default_ask_affirmation": 6,
+        "action_default_ask_rephrase": 7,
+        "action_two_stage_fallback": 8,
+        "action_unlikely_intent": 9,
+        "action_back": 10,
+        "...": 11,
+        "action_extract_slots": 12,
+        "action_buscar_solucion": 13,
+        "action_registrar_caso_no_resuelto": 14,
+        "action_continuar_contexto": 15,
+        "utter_capacidades": 16,
+        "utter_fallback": 17,
+        "utter_goodbye": 18,
+        "utter_greet": 19,
+        "utter_iamabot": 20
+      },
+      "entities": {},
+      "slots": {
+        "strUltimaConsultaOriginal_0": 0,
+        "strUltimoArticuloId_0": 1,
+        "strUltimoTituloArticulo_0": 2,
+        "strUltimosPasosJson_0": 3,
+        "strUltimasOpcionesJson_0": 4,
+        "strUltimoPasoSolicitado_0": 5,
+        "boolEsperandoOpcion_0": 6,
+        "boolEsperandoOpcion_1": 7
+      },
+      "active_loop": {}
+    }
+  },
+  "remove_duplicates": true,
+  "max_history": 5
+}

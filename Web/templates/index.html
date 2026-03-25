@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SoporteTec IA Local</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='chat.css') }}">
+</head>
+<body>
+    <div id="teachBanner" class="teach-banner" style="display:none;">
+    <div>
+        <strong>Modo aprendizaje activo</strong><br>
+        <span id="teachBannerText">Escribe la respuesta que quieres enseñarle al asistente.</span>
+    </div>
+    <button type="button" id="btnCancelarEnsenanza" class="toolbar-btn">Cancelar</button>
+    </div>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Historial</h2>
+                <button type="button" id="btnNuevaConversacion" class="sidebar-btn">
+                    + Nuevo chat
+                </button>
+            </div>
+
+            <div id="chatHistoryList" class="chat-history-list"></div>
+        </aside>
+
+        <main class="chat-main">
+            <div class="chat-card">
+                <div class="chat-header">
+                    <div>
+                        <h1>SoporteTec IA Local</h1>
+                        <p>Asistente de soporte técnico</p>
+                    </div>
+                    <div class="chat-header-links">
+                        <a href="/casos">Casos</a>
+                    </div>
+                </div>
+
+                <div class="chat-toolbar">
+                    <button type="button" id="btnMic" class="toolbar-btn">🎤 Hablar</button>
+                    <button type="button" id="btnVoice" class="toolbar-btn active">🔊 Voz activada</button>
+                    <span id="lblEstadoVoz" class="voice-status">Listo</span>
+                </div>
+
+                <div id="chatMessages" class="chat-messages"></div>
+
+                <form id="chatForm" class="chat-form">
+                    <input
+                        type="text"
+                        id="txtMensaje"
+                        placeholder="Escribe tu consulta..."
+                        autocomplete="off"
+                    />
+                    <button type="submit">Enviar</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+</html>

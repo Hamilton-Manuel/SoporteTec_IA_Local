@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casos pendientes | SoporteTec IA</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body>
+    <div class="admin-wrapper">
+        <div class="topbar">
+            <h1>Casos pendientes de aprendizaje</h1>
+            <div class="topbar-links">
+                <a href="/">Ir al chat</a>
+                <a href="/casos">Recargar</a>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if arrCasos %}
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Pregunta</th>
+                        <th>Estado</th>
+                        <th>Fecha</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for objCaso in arrCasos %}
+                    <tr>
+                        <td>{{ objCaso.id_caso_no_resuelto }}</td>
+                        <td>{{ objCaso.pregunta_usuario }}</td>
+                        <td>{{ objCaso.estado_revision }}</td>
+                        <td>{{ objCaso.fecha_registro }}</td>
+                        <td>
+                            <a class="btn small" href="{{ url_for('caso_detalle', intCasoId=objCaso.id_caso_no_resuelto) }}">Ver</a>
+                            <a class="btn small" href="{{ url_for('resolver_existente', intCasoId=objCaso.id_caso_no_resuelto) }}">Vincular</a>
+                            <a class="btn small primary" href="{{ url_for('crear_articulo_web', intCasoId=objCaso.id_caso_no_resuelto) }}">Crear artículo</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="empty-box">
+                No hay casos pendientes.
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

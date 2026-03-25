@@ -1,0 +1,48 @@
+version: "3.1"
+
+rules:
+- rule: Saludo inicial
+  steps:
+    - intent: greet
+    - action: utter_greet
+
+- rule: Despedida
+  steps:
+    - intent: goodbye
+    - action: utter_goodbye
+
+- rule: Identidad del bot
+  steps:
+    - intent: bot_challenge
+    - action: utter_iamabot
+
+- rule: Buscar solución para problema técnico
+  steps:
+    - intent: problema_equipo
+    - action: action_buscar_solucion
+
+- rule: Buscar solución para mantenimiento
+  steps:
+    - intent: mantenimiento
+    - action: action_buscar_solucion
+    
+- rule: Continuar con contexto
+  steps:
+    - intent: continuar_contexto
+    - action: action_continuar_contexto    
+
+- rule: Deny como continuar contexto
+  steps:
+    - intent: deny
+    - action: action_continuar_contexto    
+
+- rule: Fallback general
+  steps:
+    - intent: nlu_fallback
+    - action: utter_fallback
+    - action: action_registrar_caso_no_resuelto
+    
+- rule: Responder capacidades del bot
+  steps:
+    - intent: consulta_capacidades
+    - action: utter_capacidades    

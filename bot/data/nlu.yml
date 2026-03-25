@@ -1,0 +1,158 @@
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hola
+    - buenos días
+    - buenas tardes
+    - qué tal
+
+- intent: goodbye
+  examples: |
+    - adiós
+    - hasta luego
+    - gracias, eso es todo
+    - nos vemos
+
+- intent: affirm
+  examples: |
+    - sí
+    - correcto
+    - así es
+    - claro
+
+- intent: deny
+  examples: |
+    - no
+    - negativo
+    - para nada
+    - no es eso
+
+- intent: bot_challenge
+  examples: |
+    - eres un bot
+    - eres una inteligencia artificial
+    - quién eres
+
+- intent: problema_equipo
+  examples: |
+    - mi computadora no enciende
+    - mi pc no prende
+    - la laptop está lenta
+    - mi pc está lenta
+    - esta lento
+    - si esta lento
+    - no tengo internet por cable
+    - no tengo internet
+    - la impresora aparece offline
+    - outlook no sincroniza correos
+    - el teclado no responde
+    - el puerto usb no detecta nada
+    - me salió pantalla azul
+    - mi laptop no carga la batería
+    - el driver de audio no está instalado
+    - no tengo driver de audio
+    - no se escucha porque falta el driver
+    - el driver de video no está instalado
+    - no tengo driver de pantalla
+    - el video no se ve bien por driver
+    - un dispositivo usb aparece como desconocido
+    - windows detecta un usb desconocido
+    - el equipo se conecta al wifi pero no navega
+    - tengo wifi pero no tengo internet
+    - el dns no resuelve páginas
+    - no abre ninguna página pero sí tengo red
+    - la red muestra acceso limitado
+    - sale sin acceso a internet
+    - windows no inicia correctamente
+    - mi computadora no entra a windows
+    - el perfil de usuario no carga
+    - no puedo entrar a mi sesión
+    - un programa se cierra inesperadamente
+    - el programa se cierra solo
+    - windows se congela durante el uso
+    - la pc se queda congelada
+    - el audio no se escucha
+    - mi pc no tiene sonido
+    - la webcam no funciona
+    - no me detecta la cámara
+    - el mouse no responde
+    - mi mouse no funciona
+    - windows tarda mucho en apagarse
+    - mi computadora se apaga lento
+
+- intent: mantenimiento
+  examples: |
+    - cómo hago limpieza física
+    - quiero mantenimiento preventivo
+    - cómo hacer limpieza lógica en windows
+    - quiero optimizar mi computadora
+    - como formateo mi pc
+    - quiero formatear mi computadora
+    - como reinstalo windows
+    - necesito reinstalar windows
+    - quiero borrar todo e instalar windows
+    - quiero hacer respaldo antes del mantenimiento
+    - cómo hago una copia de seguridad antes de formatear
+    - necesito respaldar mis archivos
+    - quiero revisar el antivirus
+    - cómo reviso si el antivirus está funcionando
+    - necesito una revisión preventiva del antivirus
+    - quiero revisar la temperatura del equipo
+    - cómo hago mantenimiento preventivo de temperatura
+    - necesito revisar si mi laptop se calienta mucho
+- intent: continuar_contexto
+  examples: |
+    - es en general
+    - es general
+    - cuando la uso
+    - todo el tiempo
+    - sigue igual
+    - no funcionó
+    - aun no funciona
+    - todavía sigue lento
+    - ayudame con el paso
+    - ayudame con el paso 2
+    - explicame el paso 3
+    - quiero el paso 1
+    - la opcion 2
+    - opcion 2
+    - hagamos la opcion 2
+    - elijo la opcion 1
+    - como que aplicaciones puedo desactivar
+    - que aplicaciones puedo quitar del inicio
+    - cuales programas puedo desactivar
+    - ninguna
+    - ninguno
+    - ninguna respuesta es correcta
+    - ninguna opcion me sirve
+    - no es correcta ninguna
+    - no es correcto ninguno
+    - todavía sigue lento
+    - la opcion 2
+    - opcion 2
+    - hagamos la opcion 2
+    - elijo la opcion 1
+    - ninguna
+    - ninguno
+    - ninguna respuesta es correcta
+    - ninguna opcion
+    - ninguno de estos
+    - no es ninguna
+    - no es ninguno
+    - explicame el numero 2
+    - explicame el 2
+    - detallame el paso 2
+    - detalle del paso 2
+    - como lo hago
+    - como hago eso
+    - ayudame con eso
+    - explicamelo mejor
+- intent: consulta_capacidades
+  examples: |
+    - que puedes hacer
+    - en que me puedes ayudar
+    - para que sirves
+    - que problemas puedes resolver
+    - como me puedes ayudar       

@@ -1,0 +1,82 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - affirm
+  - deny
+  - bot_challenge
+  - problema_equipo
+  - mantenimiento
+  - continuar_contexto
+  - nlu_fallback
+  - consulta_capacidades
+
+responses:
+  utter_greet:
+    - text: "Hola, soy tu asistente local de soporte técnico. ¿Qué problema tienes con tu equipo?"
+
+  utter_goodbye:
+    - text: "Está bien, cierro la consulta. Cuando necesites ayuda, aquí estaré."
+
+  utter_iamabot:
+    - text: "Soy un asistente local de soporte técnico."
+
+  utter_fallback:
+    - text: "No tengo una respuesta segura para ese caso todavía. Voy a registrar tu consulta para revisión."
+    
+  utter_capacidades:
+    - text: "Puedo ayudarte con problemas comunes de soporte técnico, por ejemplo: lentitud, WiFi, red por cable, impresoras, audio, webcam, Bluetooth, Windows, Office, formateo, antivirus y periféricos."  
+
+actions:
+  - action_buscar_solucion
+  - action_registrar_caso_no_resuelto
+  - action_continuar_contexto
+  
+slots:
+  strUltimaConsultaOriginal:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: custom
+
+  strUltimoArticuloId:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: custom
+
+  strUltimoTituloArticulo:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: custom
+
+  strUltimosPasosJson:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: custom
+
+  strUltimasOpcionesJson:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: custom
+
+  strUltimoPasoSolicitado:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: custom
+
+  boolEsperandoOpcion:
+    type: bool
+    influence_conversation: true
+    mappings:
+      - type: custom
+      - type: custom    
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

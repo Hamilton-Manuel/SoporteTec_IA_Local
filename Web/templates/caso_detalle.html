@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del caso | SoporteTec IA</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body>
+    <div class="admin-wrapper">
+        <div class="topbar">
+            <h1>Detalle del caso #{{ objCaso.id_caso_no_resuelto }}</h1>
+            <div class="topbar-links">
+                <a href="/casos">Volver a casos</a>
+                <a href="/">Ir al chat</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Consulta original</h2>
+            <p><strong>Pregunta:</strong> {{ objCaso.pregunta_usuario }}</p>
+            <p><strong>Normalizada:</strong> {{ objCaso.pregunta_normalizada }}</p>
+            <p><strong>Estado:</strong> {{ objCaso.estado_revision }}</p>
+            <p><strong>Fecha:</strong> {{ objCaso.fecha_registro }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Sugerencia automática</h2>
+
+            {% if objSugerencia.ok %}
+                {% set sug = objSugerencia.sugerencia %}
+
+                {% if sug.tipo == 'ok' %}
+                    <p><strong>Artículo sugerido:</strong> {{ sug.titulo }}</p>
+                    <p><strong>Resumen:</strong> {{ sug.solucion_resumen }}</p>
+                    <p><strong>Puntaje:</strong> {{ sug.puntaje }}</p>
+                {% elif sug.tipo == 'ambiguo' %}
+                    <p>El sistema encontró varias opciones parecidas:</p>
+                    <ul>
+                        {% for op in sug.opciones %}
+                            <li><strong>{{ op.titulo }}</strong> — puntaje {{ op.puntaje }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No hubo sugerencia clara.</p>
+                {% endif %}
+            {% else %}
+                <p>No se pudo generar sugerencia.</p>
+            {% endif %}
+        </div>
+
+        <div class="actions-row">
+            <a class="btn" href="{{ url_for('resolver_existente', intCasoId=objCaso.id_caso_no_resuelto) }}">Vincular a artículo existente</a>
+            <a class="btn primary" href="{{ url_for('crear_articulo_web', intCasoId=objCaso.id_caso_no_resuelto) }}">Crear artículo nuevo</a>
+        </div>
+
+        <div class="card">
+            <h2>Descartar caso</h2>
+            <form method="post" action="{{ url_for('descartar_caso_web', intCasoId=objCaso.id_caso_no_resuelto) }}">
+                <label for="motivo">Motivo</label>
+                <textarea name="motivo" id="motivo" rows="4">Caso descartado desde interfaz web</textarea>
+                <button class="btn danger" type="submit">Descartar caso</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

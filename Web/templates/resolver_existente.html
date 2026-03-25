@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vincular caso | SoporteTec IA</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body>
+    <div class="admin-wrapper">
+        <div class="topbar">
+            <h1>Vincular caso #{{ objCaso.id_caso_no_resuelto }}</h1>
+            <div class="topbar-links">
+                <a href="{{ url_for('caso_detalle', intCasoId=objCaso.id_caso_no_resuelto) }}">Volver al detalle</a>
+                <a href="/casos">Casos</a>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="card">
+            <p><strong>Pregunta:</strong> {{ objCaso.pregunta_usuario }}</p>
+        </div>
+
+        <div class="card">
+            <form method="post">
+                <label for="id_articulo">Selecciona el artículo existente</label>
+                <select name="id_articulo" id="id_articulo" required>
+                    <option value="">-- Selecciona un artículo --</option>
+                    {% for art in arrArticulos %}
+                        <option value="{{ art.id_articulo }}">
+                            [{{ art.id_articulo }}] {{ art.titulo }} | {{ art.categoria }} | {{ art.subcategoria }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <button class="btn primary" type="submit">Guardar aprendizaje</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
